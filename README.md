@@ -30,6 +30,17 @@
 
 세 Secret이 등록되면 알려주세요 — 예약 트리거(Routine)를 실제로 활성화하겠습니다. 그 전까지는 아무것도 자동 발행되지 않습니다.
 
+## 주말 나들이 파이프라인 (초안 전용, 증시와 분리)
+
+주말 축제·전시·아이랑 가볼 곳 글은 **초안(`draft`)으로만** 쌓는 별도 파이프라인을 쓴다. 애드센스 승인 전까지는 공개 발행하지 않고, 승인 후 워드프레스 관리자에서 사람이 검토하고 발행한다.
+
+- 작성 가이드·예약 트리거 지시문: `docs/FESTIVAL_PROMPT_KR.md`
+- `pending-festival/<토요일 날짜>.md` — 주 2회(수·목 오전) 작성해 커밋하는 초안 (frontmatter + 본문 HTML)
+- `.github/workflows/publish-festival-draft.yml` — `pending-festival/` 변경만 감지해 실행. `scripts/publish_festival_draft.py`로 워드프레스에 `status: draft` 업로드 후 파일을 `published-festival/`로 이동
+- `scripts/publish_festival_draft.py` — 카테고리(`일상 > 주말 나들이`)를 없으면 만들고, 항상 `draft`로만 업로드하며 응답 status가 `draft`가 아니면 실패
+
+증시 파이프라인(`pending/`, `published/`, `publish-draft.yml`, `process_pending_draft.py`)은 이 파이프라인과 경로·워크플로·스크립트가 모두 분리되어 있어 서로 영향을 주지 않는다.
+
 ## 구성
 
 - `docs/style_guide.md` — 글 톤/페르소나, 제목 공식, 필수 디스클레이머 문구
@@ -40,6 +51,13 @@
 - `scripts/generate_chart.py` — 종목/섹터 주가 차트 PNG 생성 (yfinance, 무료)
 - `scripts/publish_wordpress.py` — 워드프레스 REST API로 초안 업로드
 - `scripts/process_pending_draft.py` — 위 두 스크립트를 pending/ 파일 기준으로 실행하는 오케스트레이터 (Actions에서 호출)
+
+## 로컬 테스트 (주말 나들이 초안)
+
+```bash
+WP_SITE_URL=... WP_USERNAME=... WP_APP_PASSWORD=... \
+  python scripts/publish_festival_draft.py
+```
 
 ## 로컬 테스트
 
