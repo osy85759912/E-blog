@@ -36,7 +36,8 @@
 
 - 작성 가이드·예약 트리거 지시문: `docs/FESTIVAL_PROMPT_KR.md`
 - `pending-festival/<토요일 날짜>.md` — 주 2회(수·목 오전) 작성해 커밋하는 초안 (frontmatter + 본문 HTML)
-- `.github/workflows/publish-festival-draft.yml` — `pending-festival/` 변경만 감지해 실행. `scripts/publish_festival_draft.py`로 워드프레스에 `status: draft` 업로드 후 파일을 `published-festival/`로 이동
+- `.github/workflows/publish-festival-draft.yml` (설치 대기 원본: `docs/publish-festival-draft.workflow.yml`) — `pending-festival/` 변경만 감지해 실행. `scripts/publish_festival_draft.py`로 워드프레스에 `status: draft` 업로드 후 파일을 `published-festival/`로 이동
+  - Pickle GitHub App에 Workflows 쓰기 권한이 없어 워크플로 파일을 `.github/workflows/`에 직접 커밋하지 못했다. `docs/publish-festival-draft.workflow.yml` 내용을 그 경로로 한 번 옮겨 주면 활성화된다.
 - `scripts/publish_festival_draft.py` — 카테고리(`일상 > 주말 나들이`)를 없으면 만들고, 항상 `draft`로만 업로드하며 응답 status가 `draft`가 아니면 실패
 
 증시 파이프라인(`pending/`, `published/`, `publish-draft.yml`, `process_pending_draft.py`)은 이 파이프라인과 경로·워크플로·스크립트가 모두 분리되어 있어 서로 영향을 주지 않는다.
