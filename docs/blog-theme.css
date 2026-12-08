@@ -85,6 +85,31 @@ article.post:hover, .post:hover {
   text-decoration: none;
 }
 
+/* 본문 비교 표 (스타일 가이드의 '무슨 일이냐면' 하단 표) */
+.entry-content table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 18px 0;
+  font-size: 0.95em;
+  background: #ffffff;
+}
+.entry-content table th,
+.entry-content table td {
+  border: 1px solid var(--brand-green-light);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.entry-content table thead th {
+  background: var(--brand-green-light);
+  color: var(--brand-green-dark);
+  font-weight: 700;
+  white-space: nowrap;
+}
+.entry-content table tbody tr:nth-child(even) {
+  background: #f9fdfa;
+}
+
 /* 모바일 여백 / 가독성 */
 @media (max-width: 600px) {
   article.post, .post {
@@ -94,5 +119,11 @@ article.post:hover, .post:hover {
   body {
     font-size: 16px;
     line-height: 1.7;
+  }
+  /* 표는 폭이 넘치면 가로로 스크롤되게 (찌그러져서 안 보이는 것보다 낫다) */
+  .entry-content table {
+    display: block;
+    overflow-x: auto;
+    font-size: 0.9em;
   }
 }
