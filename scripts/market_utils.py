@@ -65,6 +65,7 @@ KRX_KOREAN_NAMES = {
     "000250.KQ": "삼천당제약",
     "017670.KS": "SK텔레콤",
     "030200.KS": "KT",
+    "KRW=X": "원/달러 환율",
 }
 
 # index ticker + display label, per market. Order matters -- first entry is
@@ -129,7 +130,8 @@ def market_for_category(category):
 
 
 def is_krw_ticker(ticker):
-    return ticker.upper().endswith(KRW_SUFFIXES)
+    ticker = ticker.upper()
+    return ticker.endswith(KRW_SUFFIXES) or ticker == "KRW=X"
 
 
 def currency_unit(ticker):
