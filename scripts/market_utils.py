@@ -122,6 +122,7 @@ US_KOREAN_NAMES = {
     "USO": "WTI원유ETF",
     "SOXX": "반도체ETF",
     "NET": "클라우드플레어",
+    "^TNX": "미국 10년물 국채금리",
 }
 
 
