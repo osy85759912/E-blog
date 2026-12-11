@@ -66,6 +66,8 @@ KRX_KOREAN_NAMES = {
     "017670.KS": "SK텔레콤",
     "030200.KS": "KT",
     "KRW=X": "원/달러 환율",
+    "^KS11": "코스피",
+    "^KQ11": "코스닥",
 }
 
 # index ticker + display label, per market. Order matters -- first entry is
